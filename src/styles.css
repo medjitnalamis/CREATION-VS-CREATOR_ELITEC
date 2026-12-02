@@ -677,3 +677,30 @@ html[dir="rtl"] .hero-slogan{text-align:right;border-left:0;border-right:2px sol
   .countdown-in-hero.hero-art{grid-column:1;grid-row:3;justify-self:end;width:min(100%,390px);margin:0 0 18px}
   .hero-actions{grid-column:1;grid-row:4;justify-self:start;align-self:start}
 }
+
+/* Mobile uses the full artwork at its native ratio, then stacks the hero content below it. */
+@media(max-width:640px){
+  .site-header{gap:8px;padding-inline:14px}
+  .brand-image{width:clamp(72px,22vw,96px);height:38px}
+  .language-trigger{gap:6px;padding-inline:8px}
+  .language-trigger-name{font-size:11px}
+  .language-trigger-code{font-size:8px}
+  .menu-toggle{padding:6px}
+  .hero{position:relative;isolation:isolate;min-height:0;padding:0;background-color:#111212;background-image:none}
+  .hero::before{position:absolute;inset:0 0 auto;z-index:-1;height:57.42vw;content:'';pointer-events:none;background-image:linear-gradient(to bottom,transparent 55%,#111212 100%),url('/assets/hero-background.png');background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+  .hero-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;row-gap:clamp(16px,4.5vw,22px);width:100%;height:auto;min-height:0;padding:calc(57.42vw + 14px) clamp(20px,5.5vw,24px) clamp(24px,7vw,32px)}
+  .hero-title{position:relative;top:auto;left:auto;grid-column:1;grid-row:1;width:100%;margin:0;font-size:clamp(40px,11.5vw,49px);line-height:.84;letter-spacing:-.045em;white-space:nowrap}
+  .hero-title .versus{font-size:clamp(30px,8vw,38px);margin:5px 0 6px 9%}
+  .hero-bottom{position:relative;inset:auto;grid-column:1;grid-row:2 / 5;display:contents}
+  .hero-slogan{position:relative;top:auto;left:auto;right:auto;grid-column:1;grid-row:2;width:min(100%,440px);max-width:none;margin:0;padding:0 0 0 13px;border-left:2px solid var(--paper);font-size:clamp(17px,4.6vw,20px);line-height:1.32;letter-spacing:0;text-align:left}
+  .hero-actions{position:relative;left:auto;right:auto;bottom:auto;grid-column:1;grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-self:stretch;width:100%;gap:10px;margin:0}
+  .hero-actions .button-orange{width:100%;max-width:270px;min-width:0;min-height:54px;padding:14px clamp(22px,7vw,30px);gap:clamp(8px,2.5vw,14px);font-size:clamp(12px,3.5vw,14px)}
+  .hero-actions .scroll-cue{justify-content:flex-end;gap:5px;font-size:clamp(6px,2vw,8px);white-space:nowrap}
+  .countdown-in-hero.hero-art{position:relative;top:auto;right:auto;bottom:auto;left:auto;grid-column:1;grid-row:3;justify-self:center;align-self:auto;transform:none;width:100%;max-width:390px;min-width:0;margin:0}
+  .countdown-in-hero{width:100%;padding:12px clamp(9px,3vw,13px)}
+  .countdown-in-hero .countdown-units{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .countdown-in-hero .countdown-unit{min-width:0;min-height:62px}
+  .countdown-in-hero .countdown-value{font-size:clamp(22px,6.8vw,30px)}
+  .countdown-in-hero .countdown-label{font-size:clamp(6px,1.9vw,8px);white-space:nowrap}
+  html[dir="rtl"] .hero-slogan{border-left:0;border-right:2px solid var(--paper);padding:0 13px 0 0;text-align:right}
+}
